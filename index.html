@@ -36,6 +36,7 @@
       position: relative;
     }
 
+    /* Grid background */
     body::before {
       content: '';
       position: fixed; inset: 0;
@@ -47,6 +48,7 @@
       pointer-events: none;
     }
 
+    /* Corner decorations */
     body::after {
       content: '';
       position: fixed; inset: 0;
@@ -76,6 +78,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* Top header bar */
     .header {
       display: flex;
       justify-content: space-between;
@@ -118,6 +121,7 @@
       font-weight: bold;
     }
 
+    /* Display */
     .display-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -162,6 +166,7 @@
     .result.error { color: var(--red); font-size: 22px; }
     .result.flash { color: var(--accent); }
 
+    /* Status bar */
     .status {
       display: flex;
       justify-content: space-between;
@@ -174,6 +179,7 @@
     .mem-indicator { color: var(--green); opacity: 0; transition: opacity 0.3s; }
     .mem-indicator.visible { opacity: 1; }
 
+    /* Button grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -212,36 +218,95 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
-    .btn:active { transform: translateY(0) scale(0.96); box-shadow: none; }
+    .btn:active {
+      transform: translateY(0) scale(0.96);
+      box-shadow: none;
+    }
+
     .btn:active::after { opacity: 1; }
 
-    .btn.fn { font-size: 11px; color: var(--blue); border-color: rgba(74,158,255,0.15); }
-    .btn.fn:hover { background: rgba(74,158,255,0.08); border-color: rgba(74,158,255,0.35); }
+    /* Button color variants */
+    .btn.fn {
+      font-size: 11px;
+      color: var(--blue);
+      border-color: rgba(74,158,255,0.15);
+    }
 
-    .btn.op { color: var(--accent); border-color: rgba(245,166,35,0.2); }
-    .btn.op:hover { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.5); box-shadow: 0 0 12px var(--glow); }
+    .btn.fn:hover {
+      background: rgba(74,158,255,0.08);
+      border-color: rgba(74,158,255,0.35);
+    }
+
+    .btn.op {
+      color: var(--accent);
+      border-color: rgba(245,166,35,0.2);
+    }
+
+    .btn.op:hover {
+      background: rgba(245,166,35,0.1);
+      border-color: rgba(245,166,35,0.5);
+      box-shadow: 0 0 12px var(--glow);
+    }
 
     .btn.eq {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #000; font-weight: bold; font-size: 18px;
+      color: #000;
+      font-weight: bold;
+      font-size: 18px;
       border-color: transparent;
       box-shadow: 0 0 20px rgba(245,166,35,0.25);
     }
-    .btn.eq:hover { box-shadow: 0 0 32px rgba(245,166,35,0.45); transform: translateY(-1px); }
-    .btn.eq:active { transform: scale(0.96); box-shadow: 0 0 12px rgba(245,166,35,0.2); }
 
-    .btn.clear { color: var(--red); border-color: rgba(232,98,42,0.2); }
-    .btn.clear:hover { background: rgba(232,98,42,0.1); border-color: rgba(232,98,42,0.5); box-shadow: 0 0 12px rgba(232,98,42,0.2); }
+    .btn.eq:hover {
+      box-shadow: 0 0 32px rgba(245,166,35,0.45);
+      transform: translateY(-1px);
+    }
 
-    .btn.mem { font-size: 11px; color: var(--green); border-color: rgba(62,207,142,0.15); }
-    .btn.mem:hover { background: rgba(62,207,142,0.08); border-color: rgba(62,207,142,0.35); }
+    .btn.eq:active {
+      transform: scale(0.96);
+      box-shadow: 0 0 12px rgba(245,166,35,0.2);
+    }
 
-    .btn.num { color: #e8edf5; }
+    .btn.clear {
+      color: var(--red);
+      border-color: rgba(232,98,42,0.2);
+    }
+
+    .btn.clear:hover {
+      background: rgba(232,98,42,0.1);
+      border-color: rgba(232,98,42,0.5);
+      box-shadow: 0 0 12px rgba(232,98,42,0.2);
+    }
+
+    .btn.mem {
+      font-size: 11px;
+      color: var(--green);
+      border-color: rgba(62,207,142,0.15);
+    }
+
+    .btn.mem:hover {
+      background: rgba(62,207,142,0.08);
+      border-color: rgba(62,207,142,0.35);
+    }
+
+    .btn.num {
+      color: #e8edf5;
+    }
+
     .btn.span2 { grid-column: span 2; }
     .btn.span3 { grid-column: span 3; }
 
-    .footer { margin-top: 14px; text-align: center; font-size: 9px; color: var(--dim); letter-spacing: 2px; opacity: 0.5; }
+    /* Footer */
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: 2px;
+      opacity: 0.5;
+    }
 
+    /* Scan line effect */
     @keyframes scan {
       0%   { transform: translateY(-100%); }
       100% { transform: translateY(400%); }
@@ -280,54 +345,63 @@
   </div>
 
   <div class="grid">
+    <!-- Row 1: Memory & clear -->
     <button class="btn mem" onclick="memClear()">MC</button>
     <button class="btn mem" onclick="memRecall()">MR</button>
     <button class="btn mem" onclick="memAdd()">M+</button>
     <button class="btn mem" onclick="memSub()">M-</button>
     <button class="btn clear" onclick="clearAll()">AC</button>
 
+    <!-- Row 2: Scientific functions -->
     <button class="btn fn" onclick="applyFn('sin')">sin</button>
     <button class="btn fn" onclick="applyFn('cos')">cos</button>
     <button class="btn fn" onclick="applyFn('tan')">tan</button>
     <button class="btn fn" onclick="applyFn('log')">log</button>
     <button class="btn fn" onclick="applyFn('ln')">ln</button>
 
+    <!-- Row 3: More functions -->
     <button class="btn fn" onclick="applyFn('asin')">asin</button>
     <button class="btn fn" onclick="applyFn('acos')">acos</button>
     <button class="btn fn" onclick="applyFn('atan')">atan</button>
     <button class="btn fn" onclick="applyFn('sqrt')">√</button>
     <button class="btn fn" onclick="applyFn('sq')">x²</button>
 
+    <!-- Row 4: Constants & power -->
     <button class="btn fn" onclick="insertConst('pi')">π</button>
     <button class="btn fn" onclick="insertConst('e')">e</button>
     <button class="btn fn" onclick="applyFn('abs')">|x|</button>
     <button class="btn fn" onclick="applyFn('inv')">1/x</button>
     <button class="btn fn" onclick="applyFn('pow')">xʸ</button>
 
+    <!-- Row 5: Parens, %, backspace -->
     <button class="btn op" onclick="append('(')"> ( </button>
     <button class="btn op" onclick="append(')')"> ) </button>
     <button class="btn op" onclick="applyFn('pct')">%</button>
     <button class="btn op" onclick="toggleSign()">±</button>
     <button class="btn clear" onclick="backspace()">⌫</button>
 
+    <!-- Row 6: Numbers + divide -->
     <button class="btn num" onclick="append('7')">7</button>
     <button class="btn num" onclick="append('8')">8</button>
     <button class="btn num" onclick="append('9')">9</button>
     <button class="btn op" onclick="append('/')">÷</button>
     <button class="btn fn" onclick="applyFn('fact')">n!</button>
 
+    <!-- Row 7 -->
     <button class="btn num" onclick="append('4')">4</button>
     <button class="btn num" onclick="append('5')">5</button>
     <button class="btn num" onclick="append('6')">6</button>
     <button class="btn op" onclick="append('*')">×</button>
     <button class="btn fn" onclick="applyFn('cbrt')">∛</button>
 
+    <!-- Row 8 -->
     <button class="btn num" onclick="append('1')">1</button>
     <button class="btn num" onclick="append('2')">2</button>
     <button class="btn num" onclick="append('3')">3</button>
     <button class="btn op" onclick="append('-')">−</button>
     <button class="btn fn" onclick="applyFn('exp10')">10ˣ</button>
 
+    <!-- Row 9 -->
     <button class="btn num span2" onclick="append('0')">0</button>
     <button class="btn num" onclick="append('.')">.</button>
     <button class="btn op" onclick="append('+')">+</button>
@@ -340,7 +414,7 @@
 <script>
   let expr = '';
   let memory = 0;
-  let angleMode = 'DEG';
+  let angleMode = 'DEG'; // DEG or RAD
   let justCalculated = false;
 
   const display = document.getElementById('display');
@@ -367,7 +441,12 @@
     document.getElementById('modeLabel').textContent = m;
   }
 
-  function clearAll() { expr = ''; exprEl.textContent = ''; setDisplay('0'); justCalculated = false; }
+  function clearAll() {
+    expr = '';
+    exprEl.textContent = '';
+    setDisplay('0');
+    justCalculated = false;
+  }
 
   function backspace() {
     if (justCalculated) { clearAll(); return; }
@@ -376,10 +455,14 @@
   }
 
   function append(ch) {
+    // After a calculation, start fresh for numbers, continue for operators
     if (justCalculated) {
-      if ('0123456789.'.includes(ch)) expr = '';
+      if ('0123456789.'.includes(ch)) {
+        expr = '';
+      }
       justCalculated = false;
     }
+    // Avoid double decimal in current number
     if (ch === '.') {
       const parts = expr.split(/[\+\-\*\/\(\)]/);
       if (parts[parts.length - 1].includes('.')) return;
@@ -397,6 +480,7 @@
     } catch (e) {
       if (fn !== 'pow') { setDisplay('Error', true); return; }
     }
+
     try {
       let result;
       switch (fn) {
@@ -428,7 +512,9 @@
       expr = String(round(result));
       setDisplay(round(result));
       justCalculated = true;
-    } catch (e) { setDisplay('Error', true); }
+    } catch (e) {
+      setDisplay('Error', true);
+    }
   }
 
   function insertConst(c) {
@@ -438,13 +524,18 @@
   }
 
   function toggleSign() {
-    try { let val = evaluate(expr); expr = String(-val); setDisplay(expr); } catch (e) {}
+    try {
+      let val = evaluate(expr);
+      expr = String(-val);
+      setDisplay(expr);
+    } catch (e) {}
   }
 
   function calculate() {
     if (!expr) return;
     try {
       let raw = expr;
+      // Replace display symbols
       let ev = raw.replace(/÷/g, '/').replace(/×/g, '*');
       let result = evaluate(ev);
       if (!isFinite(result)) { setDisplay('Error', true); return; }
@@ -452,15 +543,25 @@
       expr = String(round(result));
       setDisplay(round(result));
       justCalculated = true;
-    } catch (e) { setDisplay('Error', true); }
+    } catch (e) {
+      setDisplay('Error', true);
+    }
   }
 
   function evaluate(str) {
-    if (/[^0-9\.\+\-\*\/\(\)\s\%\*eE\.]/.test(str.replace(/\*\*/g,''))) throw new Error('Invalid');
+    // Security: only allow safe characters
+    if (/[^0-9\.\+\-\*\/\(\)\s\%\*eE\.]/.test(str.replace(/\*\*/g,''))) {
+      throw new Error('Invalid');
+    }
+    // eslint-disable-next-line no-new-func
     return Function('"use strict"; return (' + str + ')')();
   }
 
-  function round(n) { return Math.round(n * 1e10) / 1e10; }
+  function round(n) {
+    // Round to avoid floating point mess
+    let r = Math.round(n * 1e10) / 1e10;
+    return r;
+  }
 
   function factorial(n) {
     if (n > 170) return Infinity;
@@ -469,6 +570,7 @@
     return r;
   }
 
+  // Memory
   function memClear()  { memory = 0; updateMemInd(); }
   function memRecall() { expr = String(memory); setDisplay(expr); justCalculated = false; }
   function memAdd()    { try { memory += parseFloat(evaluate(expr)) || 0; updateMemInd(); } catch(e){} }
@@ -478,6 +580,7 @@
     document.getElementById('memInd').classList.toggle('visible', memory !== 0);
   }
 
+  // Keyboard support
   document.addEventListener('keydown', (e) => {
     if (e.key >= '0' && e.key <= '9') append(e.key);
     else if (e.key === '.') append('.');
